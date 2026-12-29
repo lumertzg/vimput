@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 76" role="img" aria-label="Vimput">
+  <rect width="248" height="76" rx="12" fill="#12221f"/>
+  <rect x="11" y="11" width="40" height="54" rx="3" fill="#85edab"/>
+  <g fill="none" stroke="#f6faf5" stroke-width="7">
+    <path stroke="#12221f" d="M19 25l10 25h4l10-25"/>
+    <path d="M60 29h12v21m-13 0h26"/>
+    <path d="M94 54V26m0 11a9 9 0 0 1 18 0v17m0-17a9 9 0 0 1 18 0v17"/>
+    <path d="M144 26v39m0-25c0-17 23-17 23 0s-23 17-23 0Z"/>
+    <path d="M179 26v14c0 15 21 15 21 0V26m0 14v14"/>
+    <path d="M221 15v27q0 10 14 8m-25-21h24"/>
+  </g>
+  <circle cx="72" cy="16" r="4.5" fill="#85edab"/>
+</svg>

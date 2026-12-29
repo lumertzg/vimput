@@ -140,12 +140,12 @@ class Editor {
     return this.finish()
   }
 
-  key(event, input) {
+  key(event, input, leader = " ") {
     const key = event.ctrlKey ? vimControlKeys[event.key] : event.key
     if (!key || ["Shift", "Control", "Alt", "Meta", "CapsLock"].includes(key)) return true
     this.input = input
     this.center = false
-    this.readKey(key, event.timeStamp)
+    this.readKey(key, event.timeStamp, leader)
     return this.finish()
   }
 
@@ -745,7 +745,7 @@ class Editor {
     this.remember({ from: first, removed: value.slice(first, last), inserted: insert }, previousHead)
   }
 
-  readKey(raw, time) {
+  readKey(raw, time, leader) {
     const command = this.command
     let { operator, prefix, register } = command
 
@@ -780,7 +780,9 @@ class Editor {
 
     const aliased = vimMotionAliases[raw] ?? raw
     const key = prefix === "g" ? "g" + aliased : aliased
-    if (!prefix && !operator && key === " ") {
+    // A second y or Y can complete the shortcut even when it's the leader.
+    const clipboard = !operator && (key === "y" || key === "Y") && this.leaderUntil && time <= this.leaderUntil
+    if (!prefix && !operator && key === leader && !clipboard) {
       this.leaderUntil = time + 300
       return
     }
@@ -790,7 +792,7 @@ class Editor {
       return
     }
 
-    if (!operator && (key === "y" || key === "Y") && this.leaderUntil && time <= this.leaderUntil) register = "+"
+    if (clipboard) register = "+"
     this.leaderUntil = 0
     const visual = this.visual
     if (/^["gfFtTr]$/.test(key) || (operator || visual) && (key === "i" || key === "a")) {

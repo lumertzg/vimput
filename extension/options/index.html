@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Vimput settings</title>
+<style>
+  body {
+    width: 300px;
+    margin: 0;
+    padding: 20px;
+    background: #12221f;
+    color: #f6faf5;
+    font: 14px/1.5 system-ui, sans-serif;
+  }
+  img { display: block; margin: -6px 0 14px -5px }
+  main { display: flex; align-items: center; gap: 12px }
+  label { margin-right: auto; font-weight: 600 }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer }
+  button:focus-visible { outline: 2px solid white; outline-offset: 4px }
+  #leader {
+    min-width: 76px;
+    padding: 7px 12px;
+    border-radius: 6px;
+    background: #85edab;
+    box-shadow: 0 3px #4a996b;
+    color: #12221f;
+    font: bold 14px monospace;
+  }
+  #leader[aria-pressed=true] { background: #fff; transform: translateY(2px); box-shadow: none }
+  #reset { text-decoration: underline; text-underline-offset: 3px }
+  #reset:disabled { opacity: .5; cursor: default; text-decoration: none }
+  p { font-size: 13px; color: #c1d4cd; margin: 16px 0 0 }
+</style>
+<img src="vimput.svg" alt="Vimput" width="112">
+<main>
+  <label for="leader">Leader key</label>
+  <button id="leader" aria-pressed="false" aria-describedby="hint" disabled>Space</button>
+  <button id="reset" disabled>Reset</button>
+</main>
+<p id="hint" role="status"></p>
+<script type="module" src="options.js"></script>
+</html>

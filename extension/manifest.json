@@ -2,7 +2,10 @@
   "manifest_version": 3,
   "name": "Vimput",
   "version": "0.2.0",
-  "description": "Press Escape to use Vim commands in text fields and plain text composers.",
+  "description": "Vim keybindings for text fields and plain text editors in Chromium.",
+  "permissions": ["storage"],
+  "action": { "default_popup": "options/index.html" },
+  "options_ui": { "page": "options/index.html", "open_in_tab": false },
   "content_scripts": [{
     "matches": ["http://*/*", "https://*/*", "file:///*"],
     "all_frames": true,

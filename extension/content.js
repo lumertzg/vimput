@@ -2,6 +2,17 @@
 
 let field, initial, editor, escapeTarget
 let handlingKey = false
+let leader
+
+chrome.storage.local.get("leader").then(settings => {
+  leader = settings.leader
+})
+
+chrome.storage.local.onChanged.addListener(changes => {
+  if (!changes.leader) return
+  leader = changes.leader.newValue
+  if (editor) editor.leaderUntil = 0
+})
 
 function editable(element) {
   if (element.isContentEditable) {
@@ -106,7 +117,7 @@ window.addEventListener("keydown", event => {
     // Selection changes can arrive after the next keydown.
     const applied = editor.mode === "INSERT"
       ? editor.escape(input)
-      : editor.sync(input) && editor.key(event, input)
+      : editor.sync(input) && editor.key(event, input, leader)
     if (!applied) reset()
   } catch (error) {
     reset()

@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from "node:fs"
+import { cpSync, readFileSync, writeFileSync } from "node:fs"
 import { build } from "esbuild"
 
 const manifest = JSON.parse(readFileSync("extension/manifest.json", "utf8"))
@@ -15,4 +15,5 @@ await build({
 })
 
 script.js = ["vimput.js"]
+cpSync("extension/options", "dist/options", { recursive: true })
 writeFileSync("dist/manifest.json", JSON.stringify(manifest))
